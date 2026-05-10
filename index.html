@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Mother's Day</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-decor"></div>
+    
+    <header>
+        <nav class="nav-bar">
+            <div class="logo">To Mom ❤️</div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1 class="fade-in">Happy Mother's Day Mummy Meri</h1>
+                <p class="subtitle delay-1">Celebrating the heart of our home.</p>
+                <div class="scroll-indicator">↓</div>
+            </div>
+        </section>
+
+        <section class="message-card">
+            <div class="card">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="ChatGPT Image May 10, 2026, 11_26_20 AM.png" alt="Flowers" class="card-img">
+                        <h2>Open for a Surprise</h2>
+                    </div>
+                    <div class="card-back">
+                        <h3>Dear Mom,</h3>
+                        <p>Thank you for your endless love, your patience, and your strength. You make the world a brighter place just by being in it. Today is all about you!</p>
+                        <p class="signature">Love always,</p>
+                        <p class="name">Our family is full of love.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="interactive">
+            <button id="flowerBtn" class="btn">Send Flowers 🌸</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Made with ❤️ for Mom</p>
+    </footer>
+
+    <div id="flower-container"></div>
+
+    <script>
+        document.getElementById('flowerBtn').addEventListener('click', () => {
+            const container = document.getElementById('flower-container');
+            const icons = ['🌸', '🌹', '🌺', '🌻', '🌷', '💖', '✨'];
+            
+            for (let i = 0; i < 30; i++) {
+                const flower = document.createElement('div');
+                flower.className = 'falling-flower';
+                flower.innerText = icons[Math.floor(Math.random() * icons.length)];
+                flower.style.left = Math.random() * 100 + 'vw';
+                flower.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                flower.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                flower.style.opacity = Math.random();
+                
+                container.appendChild(flower);
+                
+                // Remove after animation finishes
+                setTimeout(() => {
+                    flower.remove();
+                }, 5000);
+            }
+        });
+
+        // Add class to animate card on click
+        const card = document.querySelector('.card');
+        card.addEventListener('click', () => {
+            card.classList.toggle('is-flipped');
+        });
+    </script>
+</body>
+</html>
